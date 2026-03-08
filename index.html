@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sumedha Uppal | Portfolio</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --background-color: #f8f9fa;
+            --text-color: #333;
+            --card-bg: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #bdc3c7;
+            margin-bottom: 1rem;
+        }
+
+        .contact-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            padding: 5px 10px;
+            border: 1px solid white;
+            border-radius: 4px;
+            transition: all 0.3s;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .contact-links a:hover {
+            background-color: white;
+            color: var(--primary-color);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .card a.project-link {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        .card a.project-link:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        .meta {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        ul {
+            list-style-position: inside;
+            margin-left: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-category {
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .skill-category h4 {
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .badge {
+            background: #e1f0fa;
+            color: var(--secondary-color);
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--primary-color);
+            color: white;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Sumedha Uppal</h1>
+        <p>Data Analytics & Business Intelligence Professional</p>
+        <p style="font-size: 1rem; margin-bottom: 1.5rem;">Northridge, CA | Permanent Resident</p>
+        <div class="contact-links">
+            <a href="mailto:uppalsumedha99@gmail.com">Email Me</a>
+            <a href="https://linkedin.com/in/sumedha-uppal" target="_blank">LinkedIn</a>
+            <a href="https://github.com/uppalsumedha" target="_blank">GitHub</a>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Education Section -->
+        <section>
+            <h2>Education</h2>
+            <div class="card">
+                <h3>California State University, Northridge (CSUN)</h3>
+                <div class="meta">Bachelor of Science in Computer Information Technology | Expected May 2025</div>
+                <ul>
+                    <li><strong>GPA:</strong> 3.71</li>
+                    <li><strong>Honors:</strong> Dean's List (6 semesters) | Associate Students Scholarship Recipient</li>
+                    <li><strong>Leadership:</strong> Vice President of Finance, Management Information Systems Association – Managed $5K budget and reduced reconciliation time by 40% using Power BI dashboards</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section>
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Data Analytics & BI</h4>
+                    <p>Power BI (Certified), Tableau, SSRS, Advanced Excel (PivotTables, Power Query, Data Modeling)</p>
+                </div>
+                <div class="skill-category">
+                    <h4>Data Management</h4>
+                    <p>SQL (MySQL, SSMS, BigQuery), Python (Pandas, NumPy, Scikit-learn), ETL/ELT, Data Cleaning</p>
+                </div>
+                <div class="skill-category">
+                    <h4>Cloud & Platforms</h4>
+                    <p>Google BigQuery, AWS, Amazon Redshift, CRM Systems, Azure DevOps, ERP Systems</p>
+                </div>
+                <div class="skill-category">
+                    <h4>Marketing Analytics</h4>
+                    <p>Campaign Performance Tracking, Account-Based Marketing (ABM), Customer Segmentation, Predictive Analytics, A/B Testing, RFM Analysis</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section>
+            <h2>Relevant Experience</h2>
+            
+            <div class="card">
+                <h3>Technology Project Management Intern</h3>
+                <div class="meta">SANDAG | San Diego, CA | Apr 2025 – Jul 2025</div>
+                <ul>
+                    <li>Designed and deployed 8+ interactive Power BI and SSRS dashboards, reducing cross-departmental reporting cycle by 45% and enabling data-driven decision-making for 30+ operational teams.</li>
+                    <li>Built SQL-based data transformations and canonical views for enterprise datasets, centralizing critical reporting logic and improving data accessibility.</li>
+                    <li>Developed automated C#/.NET data pipeline reducing manual processing time by 35% while maintaining 100% accuracy for financial records.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Data Research Assistant</h3>
+                <div class="meta">CSUN Institute for Sustainability | Northridge, CA | Sept 2024 – Present</div>
+                <ul>
+                    <li>Engineered Python-based data preprocessing pipelines to clean and validate 200+ complex records, increasing data quality by 32% and eliminating 12 hours of manual work weekly.</li>
+                    <li>Created SQL-driven analytical reports and documentation supporting data-driven presentations for 6 regional conferences and university stakeholders.</li>
+                    <li>Implemented automated validation scripts that reduced historical reporting errors by 18%, ensuring data integrity for strategic initiatives.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Radio Frequency Engineering Intern</h3>
+                <div class="meta">TeleWorld Solutions, Inc. | Remote | May 2024 – Aug 2024</div>
+                <ul>
+                    <li>Developed Python anomaly detection framework analyzing performance metrics across 100+ network entities, increasing root-cause identification efficiency by 25%.</li>
+                    <li>Built executive-level Power BI visualizations translating technical performance data into actionable insights for cross-functional leadership teams.</li>
+                    <li>Reconciled data discrepancies between legacy and modern systems, improving overall reporting reliability by 20%.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Projects Section (Updated from GitHub) -->
+        <section>
+            <h2>Projects</h2>
+            
+            <div class="card">
+                <h3><a href="https://github.com/uppalsumedha/tree-pruning" target="_blank" class="project-link">Interactive Tree Pruning & SQL Engineering 🔗</a></h3>
+                <div class="badges" style="margin-bottom: 10px;">
+                    <span class="badge">Jupyter Notebook</span>
+                    <span class="badge">Python</span>
+                    <span class="badge">SQL</span>
+                    <span class="badge">DuckDB</span>
+                </div>
+                <ul>
+                    <li>Developed an interactive decision-tree pruning playground (pre/post pruning) with SQL feature engineering in DuckDB.</li>
+                    <li>Integrated Plotly widgets and deployed the application as a shareable Streamlit app.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://github.com/uppalsumedha/housing-price-prediction" target="_blank" class="project-link">Housing Price Prediction 🔗</a></h3>
+                <div class="badges" style="margin-bottom: 10px;">
+                    <span class="badge">Jupyter Notebook</span>
+                    <span class="badge">Python</span>
+                    <span class="badge">Machine Learning</span>
+                </div>
+                <ul>
+                    <li>Built a predictive machine learning model to estimate housing prices based on property features and historical data.</li>
+                    <li>Performed data exploration, preprocessing, and model evaluation utilizing Jupyter Notebooks and Python libraries.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://github.com/uppalsumedha/Food-Waste-Prediction" target="_blank" class="project-link">Food Waste Prediction 🔗</a></h3>
+                <div class="badges" style="margin-bottom: 10px;">
+                    <span class="badge">Python</span>
+                    <span class="badge">Data Analysis</span>
+                </div>
+                <ul>
+                    <li>Developed a Python-based project aimed at analyzing and predicting patterns in food waste.</li>
+                    <li>Implemented data-driven techniques to provide insights on food consumption and waste reduction strategies.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section>
+            <h2>Certifications</h2>
+            <div class="card">
+                <ul>
+                    <li><strong>Power BI Specialization</strong> – LinkedIn Learning</li>
+                    <li><strong>SQL (Advanced)</strong> – HackerRank</li>
+                    <li><strong>AWS Cloud Foundations</strong> – Amazon Web Services</li>
+                    <li><strong>Tableau Desktop (Academic)</strong></li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Sumedha Uppal. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
