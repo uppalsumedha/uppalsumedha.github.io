@@ -5,12 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sumedha Uppal | Portfolio</title>
     <style>
+        /* CSS Variables for Light & Dark Mode */
         :root {
             --primary-color: #2c3e50;
             --secondary-color: #3498db;
+            --accent-color: #e74c3c;
             --background-color: #f8f9fa;
-            --text-color: #333;
+            --text-color: #333333;
             --card-bg: #ffffff;
+            --nav-bg: rgba(255, 255, 255, 0.95);
+            --shadow: 0 4px 6px rgba(0,0,0,0.05);
+            --hover-shadow: 0 10px 20px rgba(0,0,0,0.12);
+            --border-color: #ecf0f1;
+            --meta-color: #7f8c8d;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #0f172a;
+            --secondary-color: #38bdf8;
+            --accent-color: #f43f5e;
+            --background-color: #0f172a;
+            --text-color: #f1f5f9;
+            --card-bg: #1e293b;
+            --nav-bg: rgba(30, 41, 59, 0.95);
+            --shadow: 0 4px 6px rgba(0,0,0,0.3);
+            --hover-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            --border-color: #334155;
+            --meta-color: #94a3b8;
         }
         
         * {
@@ -20,136 +41,265 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: var(--background-color);
             color: var(--text-color);
             line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
         }
 
-        header {
-            background-color: var(--primary-color);
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: background 0.3s;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background: var(--secondary-color);
             color: white;
-            padding: 4rem 2rem;
+        }
+
+        /* Header / Hero Section */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 8rem 2rem 5rem;
             text-align: center;
+            position: relative;
+            overflow: hidden;
         }
 
         header h1 {
-            font-size: 3rem;
+            font-size: 3.5rem;
             margin-bottom: 0.5rem;
+            animation: fadeInDown 1s ease-out;
         }
 
-        header p {
-            font-size: 1.2rem;
-            color: #bdc3c7;
+        header p.title {
+            font-size: 1.3rem;
+            color: #e0e7ff;
             margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        header p.location {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .contact-links {
+            animation: fadeInUp 1s ease-out 0.6s both;
         }
 
         .contact-links a {
             color: white;
             text-decoration: none;
             margin: 0 10px;
-            padding: 5px 10px;
-            border: 1px solid white;
-            border-radius: 4px;
+            padding: 10px 20px;
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 30px;
             transition: all 0.3s;
             display: inline-block;
             margin-bottom: 10px;
+            font-weight: bold;
+            backdrop-filter: blur(5px);
         }
 
         .contact-links a:hover {
             background-color: white;
-            color: var(--primary-color);
+            color: #1e3c72;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
         }
 
+        /* Main Container & Sections */
         .container {
             max-width: 1000px;
             margin: 0 auto;
-            padding: 2rem;
+            padding: 4rem 2rem;
         }
 
         section {
-            margin-bottom: 3rem;
+            margin-bottom: 4rem;
+            scroll-margin-top: 80px; /* Accounts for fixed nav */
         }
 
         h2 {
             color: var(--primary-color);
-            border-bottom: 2px solid var(--secondary-color);
+            font-size: 2rem;
+            border-bottom: 3px solid var(--secondary-color);
             padding-bottom: 0.5rem;
-            margin-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            display: inline-block;
         }
 
+        /* Cards */
         .card {
             background: var(--card-bg);
-            padding: 1.5rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
             margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
         }
 
         .card h3 {
-            color: var(--primary-color);
+            color: var(--secondary-color);
             margin-bottom: 0.5rem;
+            font-size: 1.4rem;
         }
 
         .card a.project-link {
             text-decoration: none;
-            color: var(--primary-color);
+            color: var(--secondary-color);
+            position: relative;
         }
 
-        .card a.project-link:hover {
-            color: var(--secondary-color);
-            text-decoration: underline;
+        .card a.project-link::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent-color);
+            transform-origin: bottom right;
+            transition: transform 0.25s ease-out;
+        }
+
+        .card a.project-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
         }
 
         .meta {
-            color: #7f8c8d;
-            font-size: 0.9rem;
+            color: var(--meta-color);
+            font-size: 0.95rem;
             margin-bottom: 1rem;
-            font-weight: 500;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         ul {
-            list-style-position: inside;
-            margin-left: 1rem;
+            list-style-type: none;
         }
 
         li {
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 1.5rem;
         }
 
+        li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        /* Skills Grid */
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
         }
 
         .skill-category {
             background: var(--card-bg);
-            padding: 1rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
         }
 
         .skill-category h4 {
             color: var(--secondary-color);
-            margin-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
         }
 
         .badges {
             display: flex;
             flex-wrap: wrap;
             gap: 0.5rem;
+            margin-bottom: 1rem;
         }
 
         .badge {
-            background: #e1f0fa;
+            background: rgba(52, 152, 219, 0.1);
             color: var(--secondary-color);
-            padding: 0.2rem 0.6rem;
-            border-radius: 12px;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
             font-size: 0.85rem;
-            font-weight: bold;
+            font-weight: 600;
+            border: 1px solid rgba(52, 152, 219, 0.2);
+            transition: all 0.3s;
         }
 
+        .badge:hover {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        /* Footer */
         footer {
             text-align: center;
             padding: 2rem;
@@ -157,14 +307,58 @@
             color: white;
             margin-top: 2rem;
         }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Keyframes */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Simplified for mobile */
+            header h1 { font-size: 2.5rem; }
+            .container { padding: 2rem 1rem; }
+        }
     </style>
 </head>
 <body>
 
+    <!-- Navigation -->
+    <nav>
+        <div style="font-weight: bold; font-size: 1.2rem; color: var(--primary-color);">SU</div>
+        <div class="nav-links">
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#certifications">Certifications</a>
+        </div>
+        <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+    </nav>
+
+    <!-- Header -->
     <header>
         <h1>Sumedha Uppal</h1>
-        <p>Data Analytics & Business Intelligence Professional</p>
-        <p style="font-size: 1rem; margin-bottom: 1.5rem;">Northridge, CA | Permanent Resident</p>
+        <p class="title">Data Analytics & Business Intelligence Professional</p>
+        <p class="location">Northridge, CA | Permanent Resident</p>
         <div class="contact-links">
             <a href="mailto:uppalsumedha99@gmail.com">Email Me</a>
             <a href="https://linkedin.com/in/sumedha-uppal" target="_blank">LinkedIn</a>
@@ -175,7 +369,7 @@
     <div class="container">
         
         <!-- Education Section -->
-        <section>
+        <section id="education" class="reveal">
             <h2>Education</h2>
             <div class="card">
                 <h3>California State University, Northridge (CSUN)</h3>
@@ -189,7 +383,7 @@
         </section>
 
         <!-- Technical Skills Section -->
-        <section>
+        <section id="skills" class="reveal">
             <h2>Technical Skills</h2>
             <div class="skills-grid">
                 <div class="skill-category">
@@ -212,7 +406,7 @@
         </section>
 
         <!-- Experience Section -->
-        <section>
+        <section id="experience" class="reveal">
             <h2>Relevant Experience</h2>
             
             <div class="card">
@@ -246,13 +440,13 @@
             </div>
         </section>
 
-        <!-- Projects Section (Updated from GitHub) -->
-        <section>
-            <h2>Projects</h2>
+        <!-- Projects Section -->
+        <section id="projects" class="reveal">
+            <h2>GitHub Projects</h2>
             
             <div class="card">
                 <h3><a href="https://github.com/uppalsumedha/tree-pruning" target="_blank" class="project-link">Interactive Tree Pruning & SQL Engineering 🔗</a></h3>
-                <div class="badges" style="margin-bottom: 10px;">
+                <div class="badges">
                     <span class="badge">Jupyter Notebook</span>
                     <span class="badge">Python</span>
                     <span class="badge">SQL</span>
@@ -266,7 +460,7 @@
 
             <div class="card">
                 <h3><a href="https://github.com/uppalsumedha/housing-price-prediction" target="_blank" class="project-link">Housing Price Prediction 🔗</a></h3>
-                <div class="badges" style="margin-bottom: 10px;">
+                <div class="badges">
                     <span class="badge">Jupyter Notebook</span>
                     <span class="badge">Python</span>
                     <span class="badge">Machine Learning</span>
@@ -279,7 +473,7 @@
 
             <div class="card">
                 <h3><a href="https://github.com/uppalsumedha/Food-Waste-Prediction" target="_blank" class="project-link">Food Waste Prediction 🔗</a></h3>
-                <div class="badges" style="margin-bottom: 10px;">
+                <div class="badges">
                     <span class="badge">Python</span>
                     <span class="badge">Data Analysis</span>
                 </div>
@@ -291,7 +485,7 @@
         </section>
 
         <!-- Certifications Section -->
-        <section>
+        <section id="certifications" class="reveal">
             <h2>Certifications</h2>
             <div class="card">
                 <ul>
@@ -309,5 +503,39 @@
         <p>&copy; 2025 Sumedha Uppal. All rights reserved.</p>
     </footer>
 
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // Dark Mode Toggle
+        function toggleTheme() {
+            const body = document.documentElement;
+            const btn = document.getElementById('theme-btn');
+            
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                btn.textContent = 'Dark Mode';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                btn.textContent = 'Light Mode';
+            }
+        }
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        // Trigger reveal on load and scroll
+        window.addEventListener("scroll", reveal);
+        reveal(); // Run once to show elements already in view
+    </script>
 </body>
 </html>
